@@ -52,6 +52,9 @@ object Money {
         "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"
     )
 
+    fun weekdayName(epochDay: Long): String =
+        weekdays[LocalDate.ofEpochDay(epochDay).dayOfWeek.value - 1]
+
     fun dateText(epochDay: Long): String {
         val d = LocalDate.ofEpochDay(epochDay)
         return "%02d/%02d/%d".format(d.dayOfMonth, d.monthValue, d.year)

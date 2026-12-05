@@ -142,14 +142,14 @@ fun CategoriesScreen(vm: MainViewModel, onBack: () -> Unit) {
         AlertDialog(
             onDismissRequest = { toDelete = null },
             title = { Text("Xóa danh mục \"${c.name}\"?") },
-            text = { Text("Chỉ xóa được khi danh mục chưa có giao dịch nào.") },
+            text = { Text("Chỉ xóa được khi danh mục chưa có giao dịch hay khoản định kỳ nào.") },
             confirmButton = {
                 TextButton(onClick = {
                     toDelete = null
                     vm.deleteCategory(c) { ok ->
                         if (!ok) {
                             scope.launch {
-                                snackbar.showSnackbar("Danh mục đang có giao dịch nên không thể xóa.")
+                                snackbar.showSnackbar("Danh mục đang có giao dịch hoặc khoản định kỳ nên không thể xóa.")
                             }
                         }
                     }

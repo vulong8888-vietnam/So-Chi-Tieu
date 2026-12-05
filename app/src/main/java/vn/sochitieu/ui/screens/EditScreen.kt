@@ -59,6 +59,7 @@ private const val MILLIS_PER_DAY = 86_400_000L
 @Composable
 fun EditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
     val categories by vm.categories.collectAsStateWithLifecycle()
+    val wallets by vm.wallets.collectAsStateWithLifecycle()
 
     var loaded by rememberSaveable { mutableStateOf(id == 0L) }
     var isIncome by rememberSaveable { mutableStateOf(false) }
@@ -67,6 +68,7 @@ fun EditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
     var note by rememberSaveable { mutableStateOf("") }
     var epochDay by rememberSaveable { mutableStateOf(LocalDate.now().toEpochDay()) }
     var createdAt by rememberSaveable { mutableStateOf(System.currentTimeMillis()) }
+    var walletId by rememberSaveable { mutableStateOf(vm.lastWalletId()) }
     var showPicker by remember { mutableStateOf(false) }
     var showDelete by remember { mutableStateOf(false) }
 
@@ -79,6 +81,7 @@ fun EditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
                 note = t.note
                 epochDay = t.dateEpochDay
                 createdAt = t.createdAt
+                walletId = t.walletId
             }
             loaded = true
         }
@@ -89,6 +92,8 @@ fun EditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
     val selectedCategoryId =
         categoryId.takeIf { cid -> visibleCategories.any { it.id == cid } }
             ?: visibleCategories.firstOrNull()?.id
+    val selectedWalletId =
+        walletId.takeIf { wid -> wallets.any { it.id == wid } } ?: wallets.firstOrNull()?.id
     val amount = Money.parse(amountText)
 
     Scaffold(
@@ -178,6 +183,24 @@ fun EditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
                 }
             }
 
+            if (wallets.size > 1) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Ví", style = MaterialTheme.typography.labelLarge)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        wallets.forEach { w ->
+                            FilterChip(
+                                selected = w.id == selectedWalletId,
+                                onClick = { walletId = w.id },
+                                label = { Text("${w.icon} ${w.name}") }
+                            )
+                        }
+                    }
+                }
+            }
+
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Ngày", style = MaterialTheme.typography.labelLarge)
                 FlowRow(
@@ -210,7 +233,9 @@ fun EditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
                 onClick = {
                     val a = amount
                     val c = selectedCategoryId
-                    if (a != null && c != null) {
+                    val w = selectedWalletId
+                    if (a != null && c != null && w != null) {
+                        vm.rememberWallet(w)
                         vm.saveTransaction(
                             TransactionEntity(
                                 id = id,
@@ -219,13 +244,14 @@ fun EditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
                                 categoryId = c,
                                 note = note.trim(),
                                 dateEpochDay = epochDay,
-                                createdAt = createdAt
+                                createdAt = createdAt,
+                                walletId = w
                             )
                         )
                         onDone()
                     }
                 },
-                enabled = amount != null && selectedCategoryId != null,
+                enabled = amount != null && selectedCategoryId != null && selectedWalletId != null,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)

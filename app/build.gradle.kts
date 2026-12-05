@@ -13,8 +13,22 @@ android {
         applicationId = "vn.sochitieu"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // Trên GitHub, mỗi lần build có số thứ tự tăng dần nên bản mới luôn có versionCode cao hơn bản
+        // đang cài: Android khi đó hiện "Cập nhật" và giữ nguyên dữ liệu.
+        val ciRun = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0
+        versionCode = 100 + ciRun
+        versionName = if (ciRun > 0) "1.3.$ciRun" else "1.3"
+    }
+
+    // Khóa ký debug cố định để mọi bản build (kể cả build trên GitHub) cùng chữ ký,
+    // nhờ vậy cài đè bản mới lên bản cũ được mà không mất dữ liệu.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
@@ -48,6 +62,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.navigation:navigation-compose:2.8.5")
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
+    implementation("com.google.android.gms:play-services-auth:21.3.0")
 
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
