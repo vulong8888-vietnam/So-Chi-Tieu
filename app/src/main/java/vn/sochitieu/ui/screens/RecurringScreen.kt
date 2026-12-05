@@ -3,6 +3,7 @@ package vn.sochitieu.ui.screens
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -194,7 +195,7 @@ fun RecurringScreen(
 
 // ---------------------------------------------------------------- Thêm / sửa
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun RecurringEditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
     val categories by vm.categories.collectAsStateWithLifecycle()

@@ -1,6 +1,7 @@
 package vn.sochitieu.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
@@ -62,7 +63,7 @@ import java.time.LocalDate
 
 private const val MILLIS_PER_DAY = 86_400_000L
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun EditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
     val categories by vm.categories.collectAsStateWithLifecycle()
