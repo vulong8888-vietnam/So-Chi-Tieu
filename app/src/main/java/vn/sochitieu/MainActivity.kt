@@ -1,17 +1,22 @@
 package vn.sochitieu
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import vn.sochitieu.reminder.ReminderScheduler
+import vn.sochitieu.ui.screens.AppearanceScreen
 import vn.sochitieu.ui.screens.BudgetScreen
 import vn.sochitieu.ui.screens.CategoriesScreen
 import vn.sochitieu.ui.screens.EditScreen
@@ -24,6 +29,7 @@ import vn.sochitieu.ui.screens.SummaryScreen
 import vn.sochitieu.ui.screens.SyncScreen
 import vn.sochitieu.ui.screens.WalletsScreen
 import vn.sochitieu.ui.theme.SoChiTieuTheme
+import vn.sochitieu.ui.theme.ThemePrefs
 
 class MainActivity : ComponentActivity() {
 
@@ -31,10 +37,20 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ThemePrefs.load(this)
         enableEdgeToEdge()
         // Căn lại lịch nhắc nhở mỗi lần mở app (không làm gì nếu nhắc nhở đang tắt).
         ReminderScheduler.apply(this)
         setContent {
+            // Thanh trạng thái/điều hướng đổi màu biểu tượng theo giao diện sáng/tối đã chọn.
+            val dark = ThemePrefs.isDark(isSystemInDarkTheme())
+            DisposableEffect(dark) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
+                    navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
+                )
+                onDispose { }
+            }
             SoChiTieuTheme {
                 AppNavigation(viewModel)
             }
@@ -72,6 +88,7 @@ private fun AppNavigation(vm: MainViewModel) {
                 onRecurring = { nav.navigate("recurring") },
                 onWallets = { nav.navigate("wallets") },
                 onSync = { nav.navigate("sync") },
+                onAppearance = { nav.navigate("appearance") },
                 onSettings = { nav.navigate("settings") },
                 onCategories = { nav.navigate("categories") }
             )
@@ -116,6 +133,9 @@ private fun AppNavigation(vm: MainViewModel) {
                 id = entry.arguments?.getLong("id") ?: 0L,
                 onDone = { nav.popBackStack() }
             )
+        }
+        composable("appearance") {
+            AppearanceScreen(onBack = { nav.popBackStack() })
         }
         composable("sync") {
             SyncScreen(vm = vm, onBack = { nav.popBackStack() })

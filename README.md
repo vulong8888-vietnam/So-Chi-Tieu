@@ -18,6 +18,7 @@
 - **Đồng bộ Google Drive** (menu ⋮ → Đồng bộ Google Drive): nhiều điện thoại dùng chung dữ liệu, tự gộp (không mất giao dịch), lưu trong thư mục ẩn của app trên Drive; cần cấu hình OAuth một lần (xem bên dưới)
 - **Đồng bộ Google Drive** (menu ⋮ → Đồng bộ Google Drive): nhiều điện thoại cùng nhập chi tiêu, app tự gộp vào một bản chung trong thư mục ẩn của app trên Drive của bạn (không lẫn file khác). Giao dịch các máy cộng dồn, cùng sửa một khoản thì lấy bản sửa sau, xóa ở máy này thì xóa ở máy khác, danh mục/ví trùng tên được gộp. Tự đồng bộ khi mở app và vài giây sau mỗi thay đổi. Cần tạo OAuth client một lần: xem `HUONG_DAN_GOOGLE_DRIVE.md`
 - Giao diện gọn, hiện đại: nền sáng/tối dịu, thẻ bo tròn, số dư lớn ở đầu màn hình, giao dịch gom theo ngày; mọi mục phụ nằm trong menu ⋮
+- **Nhiều phong cách giao diện** (menu ⋮ → Giao diện): 7 bảng màu (Xanh ngọc, Đại dương, Tím mộng mơ, Hồng đào, Cam nắng, Than chì, Giấy cũ), chế độ Theo hệ thống/Sáng/Tối, tùy chọn nền đen thật cho màn OLED; đổi là áp dụng ngay và được nhớ
 - Icon ứng dụng thích ứng (adaptive icon) hình chiếc ví có tờ tiền nhô ra, có hỗ trợ icon đơn sắc theo chủ đề của Android 13+
 - Giao diện sáng/tối theo hệ thống, tiền VND không số thập phân
 

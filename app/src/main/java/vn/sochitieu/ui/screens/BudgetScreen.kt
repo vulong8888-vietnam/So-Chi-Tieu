@@ -1,7 +1,7 @@
 package vn.sochitieu.ui.screens
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
+import vn.sochitieu.ui.theme.LocalIsDark
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -237,7 +237,7 @@ private fun CategoryBudgetCard(
 @Composable
 private fun levelColor(level: BudgetLevel): Color = when (level) {
     BudgetLevel.OK -> MaterialTheme.colorScheme.primary
-    BudgetLevel.WARNING -> if (isSystemInDarkTheme()) Color(0xFFFFB74D) else Color(0xFFE08600)
+    BudgetLevel.WARNING -> if (LocalIsDark.current) Color(0xFFFFB74D) else Color(0xFFE08600)
     BudgetLevel.OVER -> expenseColor()
 }
 

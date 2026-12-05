@@ -76,6 +76,7 @@ fun HomeScreen(
     onRecurring: () -> Unit,
     onWallets: () -> Unit,
     onSync: () -> Unit,
+    onAppearance: () -> Unit,
     onSettings: () -> Unit,
     onCategories: () -> Unit
 ) {
@@ -118,6 +119,7 @@ fun HomeScreen(
                                 "Chi tiêu định kỳ" to onRecurring,
                                 "Danh mục" to onCategories,
                                 "Đồng bộ Google Drive" to onSync,
+                                "Giao diện" to onAppearance,
                                 "Cài đặt" to onSettings
                             )
                             entries.forEach { (label, action) ->
