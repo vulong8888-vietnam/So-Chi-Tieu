@@ -43,6 +43,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -232,6 +239,8 @@ fun RecurringEditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
     val selectedWalletId =
         walletId.takeIf { wid -> wallets.any { it.id == wid } } ?: wallets.firstOrNull()?.id
     val amount = Money.parse(amountText)
+    val noteBringIntoView = remember { BringIntoViewRequester() }
+    val noteScope = rememberCoroutineScope()
 
     Scaffold(
         topBar = {
@@ -256,6 +265,7 @@ fun RecurringEditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
             modifier = Modifier
                 .padding(padding)
                 .fillMaxSize()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -379,7 +389,17 @@ fun RecurringEditScreen(vm: MainViewModel, id: Long, onDone: () -> Unit) {
             OutlinedTextField(
                 value = note,
                 onValueChange = { note = it },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .bringIntoViewRequester(noteBringIntoView)
+                    .onFocusEvent { state ->
+                        if (state.isFocused) {
+                            noteScope.launch {
+                                delay(350) // chờ bàn phím mở hết rồi mới cuộn
+                                noteBringIntoView.bringIntoView()
+                            }
+                        }
+                    },
                 label = { Text("Ghi chú, ví dụ: Tiền nhà") },
                 singleLine = true
             )
