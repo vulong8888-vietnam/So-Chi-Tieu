@@ -226,7 +226,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun runSync(manual: Boolean) {
         val before = dao.getSyncStamp()
         _syncState.update { it.copy(running = true, message = if (manual) "Đang đồng bộ…" else it.message) }
-        var message: String
+        var message = ""
         var ok = false
         try {
             when (val auth = DriveAuth.authorize(getApplication())) {

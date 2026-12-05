@@ -111,17 +111,17 @@ object ThemePrefs {
         amoled = p.getBoolean("amoled", false)
     }
 
-    fun setStyle(id: String) {
+    fun updateStyle(id: String) {
         styleId = id
         prefs?.edit()?.putString("style", id)?.apply()
     }
 
-    fun setMode(m: ThemeMode) {
+    fun updateMode(m: ThemeMode) {
         mode = m
         prefs?.edit()?.putString("mode", m.name)?.apply()
     }
 
-    fun setAmoled(on: Boolean) {
+    fun updateAmoled(on: Boolean) {
         amoled = on
         prefs?.edit()?.putBoolean("amoled", on)?.apply()
     }

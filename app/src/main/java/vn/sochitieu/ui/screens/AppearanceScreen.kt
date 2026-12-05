@@ -74,7 +74,7 @@ fun AppearanceScreen(onBack: () -> Unit) {
                 ThemeMode.entries.forEach { m ->
                     FilterChip(
                         selected = ThemePrefs.mode == m,
-                        onClick = { ThemePrefs.setMode(m) },
+                        onClick = { ThemePrefs.updateMode(m) },
                         label = { Text(m.label) }
                     )
                 }
@@ -94,7 +94,7 @@ fun AppearanceScreen(onBack: () -> Unit) {
                 }
                 Switch(
                     checked = ThemePrefs.amoled,
-                    onCheckedChange = { ThemePrefs.setAmoled(it) }
+                    onCheckedChange = { ThemePrefs.updateAmoled(it) }
                 )
             }
 
@@ -133,7 +133,7 @@ private fun StyleCard(style: ThemeStyle, selected: Boolean, dark: Boolean, modif
                 else MaterialTheme.colorScheme.outlineVariant,
                 shape = shape
             )
-            .clickable { ThemePrefs.setStyle(style.id) }
+            .clickable { ThemePrefs.updateStyle(style.id) }
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
